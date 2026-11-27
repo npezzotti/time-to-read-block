@@ -1,0 +1,77 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "time-to-read/reading-time",
+	"version": "1.0.0",
+	"title": "Reading Time Estimator",
+	"category": "theme",
+	"icon": "clock",
+	"description": "Shows how long the current post takes to read.",
+	"keywords": [ "reading time", "read time", "minutes", "estimate", "word count" ],
+	"textdomain": "time-to-read-block",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"textAlign": {
+			"type": "string"
+		},
+		"wordsPerMinute": {
+			"type": "number",
+			"default": 200
+		},
+		"displayStyle": {
+			"type": "string",
+			"enum": [ "minRead", "minutes", "compact" ],
+			"default": "minRead"
+		},
+		"prefix": {
+			"type": "string",
+			"default": ""
+		},
+		"showIcon": {
+			"type": "boolean",
+			"default": true
+		},
+		"showWordCount": {
+			"type": "boolean",
+			"default": false
+		},
+		"includeImages": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"html": false,
+		"color": {
+			"gradients": true,
+			"__experimentalDefaultControls": {
+				"background": true,
+				"text": true
+			}
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true,
+			"__experimentalFontFamily": true,
+			"__experimentalFontWeight": true,
+			"__experimentalFontStyle": true,
+			"__experimentalTextTransform": true,
+			"__experimentalLetterSpacing": true,
+			"__experimentalDefaultControls": {
+				"fontSize": true
+			}
+		}
+	},
+	"example": {
+		"attributes": {
+			"showWordCount": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

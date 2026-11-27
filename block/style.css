@@ -1,0 +1,31 @@
+/*
+ * "Time to Read" block. Deliberately minimal: font, colour and spacing come
+ * from the theme and the block's design controls.
+ */
+.wp-block-time-to-read-reading-time {
+	box-sizing: border-box;
+}
+
+.wp-block-time-to-read-reading-time.has-text-align-left {
+	text-align: left;
+}
+
+.wp-block-time-to-read-reading-time.has-text-align-center {
+	text-align: center;
+}
+
+.wp-block-time-to-read-reading-time.has-text-align-right {
+	text-align: right;
+}
+
+.wp-block-time-to-read-reading-time__icon {
+	display: inline-block;
+	width: 1.1em;
+	height: 1.1em;
+	vertical-align: -0.2em;
+	fill: currentColor;
+}
+
+.wp-block-time-to-read-reading-time__separator {
+	opacity: 0.6;
+}
