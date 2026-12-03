@@ -1,7 +1,7 @@
 === Time to Read Block ===
 Tags: reading time, read time, block, word count, estimate
 Requires at least: 6.3
-Tested up to: 6.8
+Tested up to: 7.1
 Requires PHP: 7.4
 Stable tag: 1.0.0
 License: GPLv2 or later
