@@ -39,6 +39,18 @@ Get a post's reading time in PHP:
 
 This returns an array with `words`, `characters`, `images`, `seconds` and `minutes`.
 
+On WordPress 6.5 or later, use the `time-to-read/reading-time` Block Bindings source to display a formatted value, including inside a Query Loop. For example, bind a Paragraph block's content:
+
+```
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"time-to-read/reading-time","args":{"format":"compact"}}}}} -->
+<p></p>
+<!-- /wp:paragraph -->
+```
+
+Optional binding arguments: `wordsPerMinute` (default 200), `includeImages` (default false), and `format` (`minRead` by default, `minutes`, `compact`, or `words` for a word count).
+
+The REST API exposes a read-only `reading_time` field for public post types that support the editor, for example in `GET /wp-json/wp/v2/posts/123`. It returns the same five values with the default reading speed and no extra time for images, or `null` if the request cannot read the password-protected content.
+
 Filters:
 
 * `time_to_read_block_content` - change the text that is measured (e.g. add custom fields). The editor preview only sees post content, so it won't reflect changes made here.
@@ -54,6 +66,9 @@ In JavaScript, `window.timeToReadBlock.analyze( html )` and `window.timeToReadBl
 3. In the editor, add the "Time to Read" block (search for "time to read" or "reading time").
 
 == Changelog ==
+
+= Unreleased =
+* Expose reading time through a Block Bindings source and a read-only REST API field.
 
 = 1.0.0 =
 * First release.
