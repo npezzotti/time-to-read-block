@@ -49,7 +49,19 @@ On WordPress 6.5 or later, use the `time-to-read/reading-time` Block Bindings so
 
 Optional binding arguments: `wordsPerMinute` (default 200), `includeImages` (default false), and `format` (`minRead` by default, `minutes`, `compact`, or `words` for a word count).
 
-The REST API exposes a read-only `reading_time` field for public post types that support the editor, for example in `GET /wp-json/wp/v2/posts/123`. It returns the same five values with the default reading speed and no extra time for images, or `null` if the request cannot read the password-protected content.
+The WordPress REST API exposes a read-only `reading_time` field on every public post type that supports the `editor` feature (for example `GET /wp-json/wp/v2/posts/123` or `GET /wp-json/wp/v2/pages/45`). It is included in the `view`, `edit` and `embed` contexts and returns an object with five integer properties:
+
+```
+"reading_time": {
+  "words": 950,
+  "characters": 0,
+  "images": 3,
+  "seconds": 285,
+  "minutes": 5
+}
+```
+
+Values are calculated with the default reading speed (200 words per minute, 500 characters per minute for Chinese and Japanese text) and no extra time for images, and respect the PHP filters below. For password-protected posts, `reading_time` is `null` unless the request is allowed to access the post's password-protected content (for example with the `password` parameter or edit permission).
 
 Filters:
 
